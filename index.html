@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranav Komakula - Data Scientist & ML Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #ccd6f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: #64ffda;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.1) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+
+        .hero-subtitle {
+            color: #64ffda;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: 4em;
+            color: #ccd6f6;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle-2 {
+            font-size: 3em;
+            color: #8892b0;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            color: #8892b0;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #64ffda;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #64ffda;
+            color: #0a0e27;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: #64ffda;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #64ffda;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 20px;
+        }
+
+        .section-number {
+            color: #64ffda;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #ccd6f6;
+            font-weight: 700;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(100, 255, 218, 0.2);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #8892b0;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            color: #8892b0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-item::before {
+            content: '▹';
+            color: #64ffda;
+            font-size: 1.5em;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .image-wrapper {
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid #64ffda;
+            background: linear-gradient(135deg, #64ffda 0%, #4a9fd8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            color: #0a0e27;
+            font-weight: 700;
+        }
+
+        .experience-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .experience-card {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            border-color: #64ffda;
+            background: rgba(100, 255, 218, 0.08);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .experience-title {
+            font-size: 1.4em;
+            color: #ccd6f6;
+            font-weight: 600;
+        }
+
+        .experience-date {
+            color: #64ffda;
+            font-size: 0.95em;
+        }
+
+        .experience-company {
+            color: #8892b0;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .experience-description {
+            list-style: none;
+            color: #8892b0;
+        }
+
+        .experience-description li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .experience-description li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #64ffda;
+            font-size: 1.2em;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #64ffda;
+            background: rgba(100, 255, 218, 0.08);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .project-icon {
+            font-size: 2em;
+            color: #64ffda;
+        }
+
+        .project-title {
+            font-size: 1.3em;
+            color: #ccd6f6;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: #8892b0;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            color: #8892b0;
+            font-size: 0.9em;
+            font-family: 'Courier New', monospace;
+        }
+
+        .visualizations-container {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        .viz-grid {
+            display: grid;
+            gap: 40px;
+        }
+
+        .viz-item h3 {
+            color: #64ffda;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .viz-item p {
+            color: #8892b0;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .viz-placeholder {
+            background: #1a1f3a;
+            border: 2px dashed rgba(100, 255, 218, 0.3);
+            border-radius: 10px;
+            padding: 60px;
+            text-align: center;
+            color: #8892b0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #64ffda;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            color: #64ffda;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #8892b0;
+            font-size: 1em;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            color: #8892b0;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .social-link {
+            color: #8892b0;
+            font-size: 1.8em;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            color: #64ffda;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #8892b0;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5em;
+            }
+
+            .hero-subtitle-2 {
+                font-size: 2em;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .image-wrapper {
+                margin: 0 auto;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PK</div>
+            <ul class="nav-menu">
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('experience')">Experience</a></li>
+                <li><a onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a onclick="scrollToSection('visualizations')">Data Science</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Hi, my name is</p>
+            <h1 class="hero-title">Pranav Komakula.</h1>
+            <h2 class="hero-subtitle-2">I build intelligent systems.</h2>
+            <p class="hero-description">
+                I'm a Data Scientist and Machine Learning Engineer specializing in building 
+                exceptional AI solutions. Currently pursuing M.Tech in Computational and Data 
+                Science at IISc Bengaluru, with a focus on NLP and Deep Learning.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="https://github.com/pranav1404" target="_blank" class="btn btn-secondary">View GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <span class="section-number">01.</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    Hello! I'm Pranav, a passionate Data Science enthusiast currently pursuing my 
+                    M.Tech in Computational and Data Science at the prestigious Indian Institute 
+                    of Science, Bengaluru.
+                </p>
+                <p>
+                    With a strong foundation from IIIT Surat (CGPA: 9.21/10), I've worked on 
+                    diverse projects ranging from RAG-based chatbots at Nutanix to building 
+                    scalable microservices at IdeyaLabs. My expertise lies in transforming 
+                    complex data into actionable insights.
+                </p>
+                <p>
+                    I'm also an active competitive programmer with 740+ problems solved on LeetCode 
+                    (Knight badge, max rating: 1854) and a recipient of the Axis Bank MTech CFTI Fellowship.
+                </p>
+                <p>Here are some technologies I've been working with:</p>
+                <div class="skills-list">
+                    <div class="skill-item">Python</div>
+                    <div class="skill-item">PyTorch</div>
+                    <div class="skill-item">Scikit-learn</div>
+                    <div class="skill-item">TensorFlow</div>
+                    <div class="skill-item">NLP</div>
+                    <div class="skill-item">Deep Learning</div>
+                    <div class="skill-item">Spring Boot</div>
+                    <div class="skill-item">SQL</div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="image-wrapper">
+                    PK
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">9.21</div>
+                <div class="stat-label">B.Tech CGPA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8.4</div>
+                <div class="stat-label">M.Tech CGPA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">740+</div>
+                <div class="stat-label">LeetCode Problems</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1854</div>
+                <div class="stat-label">Max LeetCode Rating</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-header">
+            <span class="section-number">02.</span>
+            <h2 class="section-title">Where I've Worked</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Member of Technical Staff Intern</div>
+                        <div class="experience-company">Nutanix, Bangalore</div>
+                    </div>
+                    <div class="experience-date">May 2025 - July 2025</div>
+                </div>
+                <ul class="experience-description">
+                    <li>Built a Retrieval-Augmented Generation (RAG) based chatbot to assist with PC deployment documentation, enabling engineers to query deployment guides effectively</li>
+                    <li>Designed and integrated a knowledge base of common deployment errors and solutions, improving troubleshooting efficiency</li>
+                    <li>Developed document ingestion and retrieval pipelines, ensuring scalable and accurate query responses</li>
+                </ul>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Software Developer Engineer Intern</div>
+                        <div class="experience-company">IdeyaLabs, Hyderabad</div>
+                    </div>
+                    <div class="experience-date">Dec 2023 - May 2024</div>
+                </div>
+                <ul class="experience-description">
+                    <li>Developed and maintained microservices using Spring Boot to enhance backend functionality</li>
+                    <li>Collaborated with cross-functional teams to design and implement scalable backend applications</li>
+                    <li>Implemented RESTful APIs and integrated them with frontend components</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <span class="section-number">03.</span>
+            <h2 class="section-title">Things I've Built</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📊</div>
+                </div>
+                <h3 class="project-title">Climate Data Analysis</h3>
+                <p class="project-description">
+                    Comprehensive analysis of 120 years of climate data (1901-2020) with advanced 
+                    visualizations including trend analysis, seasonal patterns, and temperature distributions.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Pandas</span>
+                    <span class="tech-tag">Matplotlib</span>
+                    <span class="tech-tag">NumPy</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">💰</div>
+                </div>
+                <h3 class="project-title">Loan Eligibility Prediction</h3>
+                <p class="project-description">
+                    ML models (Logistic Regression, Random Forest, XGBoost) achieving 82% precision 
+                    to predict loan approvals, reducing false approvals and minimizing financial risk.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">XGBoost</span>
+                    <span class="tech-tag">Pandas</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📱</div>
+                </div>
+                <h3 class="project-title">SMS Spam Detection</h3>
+                <p class="project-description">
+                    LSTM-based classifier achieving 97% accuracy with only 2% false positive rate, 
+                    effectively identifying spam messages while preserving important communications.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">LSTM</span>
+                    <span class="tech-tag">NLP</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">👥</div>
+                </div>
+                <h3 class="project-title">Customer Segmentation</h3>
+                <p class="project-description">
+                    Applied K-Means and Hierarchical Clustering achieving Silhouette Score of 0.72, 
+                    enabling targeted marketing strategies with high cluster quality.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">K-Means</span>
+                    <span class="tech-tag">Clustering</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🐦</div>
+                </div>
+                <h3 class="project-title">Twitter Sentiment Analysis</h3>
+                <p class="project-description">
+                    Built sentiment analysis pipeline using TF-IDF and Logistic Regression, achieving 
+                    88% accuracy for brand monitoring and social media insights.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">TF-IDF</span>
+                    <span class="tech-tag">NLP</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visualizations">
+        <div class="section-header">
+            <span class="section-number">04.</span>
+            <h2 class="section-title">Data Science Portfolio</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="visualizations-container">
+            <div class="viz-grid">
+                <div class="viz-item">
+                    <h3>Climate Data Analysis (1901-2020)</h3>
+                    <p>
+                        Comprehensive analysis of annual and seasonal temperature trends over 120 years. 
+                        The dataset from data.gov.in reveals fascinating patterns including a mean 
+                        annual temperature of ~25°C with notable seasonal variations.
+                    </p>
+                    <p><strong>Key Insights:</strong></p>
+                    <ul style="color: #8892b0; margin-left: 20px; margin-bottom: 20px;">
+                        <li>Hottest Season: JUN-SEP (Monsoon) - 27.89°C average</li>
+                        <li>Coolest Season: JAN-FEB (Winter) - 20.40°C average</li>
+                        <li>Overall trend shows slight temperature decrease from 1901 to 2020</li>
+                        <li>Highest temperature variability observed in winter months</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
+                        <img src="https://raw.githubusercontent.com/pranav1404/Climate-Data-Analysis-1900-Present/main/climate_analysis_plots.png" 
+                             alt="Climate Analysis Visualization - 6 comprehensive plots showing temperature trends from 1901-2020"
+                             style="width: 100%; border-radius: 10px; border: 2px solid rgba(100, 255, 218, 0.3);">
+                    </div>
+                </div>
+                <div class="viz-item" style="margin-top: 40px;">
+                    <h3>Technical Implementation</h3>
+                    <p style="color: #8892b0;">
+                        Built using Python's data science stack with emphasis on clear, insightful 
+                        visualizations. The analysis pipeline processes historical climate data to 
+                        identify long-term trends and seasonal patterns.
+                    </p>
+                    <p><strong>Technologies Used:</strong></p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Data Visualization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <span class="section-number">05.</span>
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="contact-content">
+            <p>
+                I'm currently looking for new opportunities and collaborations. Whether you have 
+                a question, want to discuss a project, or just want to say hi, feel free to reach out!
+            </p>
+            <a href="mailto:your.email@example.com" class="btn btn-primary">Say Hello</a>
+            <div class="social-links">
+                <a href="https://github.com/pranav1404" target="_blank" class="social-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/pranavkomakula1404/" target="_blank" class="social-link">LinkedIn</a>
+                <a href="https://leetcode.com/pkomakula1404/" target="_blank" class="social-link">LeetCode</a>
+                <a href="https://codeforces.com/profile/pkomakula125" target="_blank" class="social-link">Codeforces</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by Pranav Komakula</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">© 2025 All rights reserved</p>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
